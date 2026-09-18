@@ -25,6 +25,7 @@ const showData = (lessons) => {
 };
 
 const showCard = (id) => {
+  manageLoading(true)
   const url = `https://openapi.programming-hero.com/api/level/${id}`;
   fetch(url)
     .then((res) => res.json())
@@ -47,6 +48,7 @@ const showAllLesson = (data) => {
             <p class="text-gray-400 text-sm">এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
             <h1 class="text-2xl font-semibold mt-3">নেক্সট Lesson এ যান</h1>
           </div>`;
+    manageLoading(false)
     return;
   }
 
@@ -65,10 +67,12 @@ const showAllLesson = (data) => {
   `;
     cardContent.appendChild(card);
   });
+  manageLoading(false)
 };
 
 const lodeWordDetails = async (id) => {
   try {
+    
     const url = `https://openapi.programming-hero.com/api/word/${id}`;
 
     const res = await fetch(url);
@@ -79,9 +83,19 @@ const lodeWordDetails = async (id) => {
   }
 };
 
+const manageLoading = (status) => {
+  if (status == true) {
+    document.getElementById("loading").classList.remove("hidden");
+    document.getElementById("word-container").classList.add("hidden")
+
+  } else {
+    document.getElementById("loading").classList.add("hidden");
+    document.getElementById("word-container").classList.remove("hidden")
+  }
+}
+
 
 const showWordDetails = (data) => {
-  console.log(data)
 
   const detailesContainer = document.getElementById("detailes-container");
   detailesContainer.innerHTML = "";
